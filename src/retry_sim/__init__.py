@@ -1,0 +1,98 @@
+"""retry-sim: Discrete-event simulator & analytical storm analyzer for distributed retry policies."""
+
+from retry_sim.analytics import (
+    ErlangCMetrics,
+    StormAnalysis,
+    analyze_retry_storm,
+    erlang_c_metrics,
+    expected_attempts,
+    service_capacity_rps,
+)
+from retry_sim.backoff import compute_backoff_delay_ms, compute_base_delay_ms
+from retry_sim.engine import DiscreteEventSimulator, simulate
+from retry_sim.models import (
+    BackoffStrategy,
+    CircuitBreakerConfig,
+    CircuitState,
+    CircuitTransition,
+    ConcurrencyLimitConfig,
+    FaultEvent,
+    JitterMode,
+    LatencyStats,
+    RateLimiterConfig,
+    RequestOutcome,
+    RetryBudgetConfig,
+    RetryPolicy,
+    ServiceConfig,
+    ServiceTimeDistribution,
+    SimulationConfig,
+    SimulationResult,
+    TimeBucket,
+    TrafficProfile,
+    TrafficSegment,
+)
+from retry_sim.report import (
+    comparison_to_json,
+    format_comparison_markdown,
+    format_result_markdown,
+    format_storm_analysis_markdown,
+    render_comparison_html,
+    render_html_report,
+    result_to_json,
+)
+from retry_sim.scenarios import (
+    apply_policy_preset,
+    build_policy_presets,
+    get_scenario,
+    list_scenarios,
+)
+from retry_sim.sweep import SweepPoint, compare_presets, grid_sweep
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "__version__",
+    "BackoffStrategy",
+    "CircuitBreakerConfig",
+    "CircuitState",
+    "CircuitTransition",
+    "ConcurrencyLimitConfig",
+    "DiscreteEventSimulator",
+    "ErlangCMetrics",
+    "FaultEvent",
+    "JitterMode",
+    "LatencyStats",
+    "RateLimiterConfig",
+    "RequestOutcome",
+    "RetryBudgetConfig",
+    "RetryPolicy",
+    "ServiceConfig",
+    "ServiceTimeDistribution",
+    "SimulationConfig",
+    "SimulationResult",
+    "StormAnalysis",
+    "SweepPoint",
+    "TimeBucket",
+    "TrafficProfile",
+    "TrafficSegment",
+    "analyze_retry_storm",
+    "apply_policy_preset",
+    "build_policy_presets",
+    "compare_presets",
+    "comparison_to_json",
+    "compute_backoff_delay_ms",
+    "compute_base_delay_ms",
+    "erlang_c_metrics",
+    "expected_attempts",
+    "format_comparison_markdown",
+    "format_result_markdown",
+    "format_storm_analysis_markdown",
+    "get_scenario",
+    "grid_sweep",
+    "list_scenarios",
+    "render_comparison_html",
+    "render_html_report",
+    "result_to_json",
+    "service_capacity_rps",
+    "simulate",
+]
